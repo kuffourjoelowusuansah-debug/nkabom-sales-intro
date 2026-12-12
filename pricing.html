@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — Nkabom Sales</title>
+  <meta name="description" content="Pay a few pesewas per customer sale. 10 pesewas per sale, bags and packs count as one billing unit, and estimate your monthly cost with the shop calculator.">
+
+  <!-- TODO: Replace https://nkabomsales.example with your real domain once live -->
+  <link rel="canonical" href="https://nkabomsales.example/pricing.html">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Nkabom Sales home">
+        <img src="assets/logo-turquoise.png" alt="Nkabom" class="brand-mark-img" width="26" height="30" onerror="this.parentElement.classList.add('is-fallback');">
+        <span class="brand-mark-fallback" aria-hidden="true">Nkabom</span>
+        <span class="brand-product">Sales</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="pricing.html" class="nav-link" aria-current="page">Pricing</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="btn btn-primary btn-sm header-cta">Get early access</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="features.html" class="mobile-nav-link">Features</a>
+        <a href="pricing.html" class="mobile-nav-link" aria-current="page">Pricing</a>
+        <a href="faq.html" class="mobile-nav-link">FAQ</a>
+        <a href="contact.html" class="btn btn-primary mobile-nav-cta">Get early access</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Pricing</span>
+        </nav>
+        <h1>Pay a few pesewas per sale. Nothing on quiet days.</h1>
+        <p class="page-hero-lead">
+          Small container shops pay very little, and busier mini-marts pay in step with their daily sales — never a flat monthly bill before you sell anything.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pricing-heading">
+      <div class="container pricing-grid">
+        <div class="pricing-copy">
+          <h2 id="pricing-heading">How per-sale pricing stays fair</h2>
+          <p class="pricing-lead">
+            Designed so owners never feel punished for recording cheap everyday goods alongside larger sales.
+          </p>
+
+          <!-- TODO: Reminder — Joel is considering 20 pesewas for larger-value sales, but the cut-off amount is not decided yet. Do not display any figure or threshold on the site until confirmed. -->
+
+          <dl class="pricing-rules">
+            <div class="pricing-rule">
+              <dt>10 pesewas per customer purchase</dt>
+              <dd>One customer sale counts once (10 pesewas), whether the customer picks up one bottle of cooking oil or six separate provision items at the counter.</dd>
+            </div>
+
+            <div class="pricing-rule">
+              <dt>Packs and bags count as one</dt>
+              <dd>Selling 30 sachet waters individually from a bag? You are billed 10 pesewas for the bag, not per single sachet. Your unit counts still stay exact.</dd>
+            </div>
+
+            <div class="pricing-rule">
+              <dt>Everyday shop example</dt>
+              <dd>40 customer sales a day works out to GH₵ 4.00 a day — about GH₵ 120.00 across a 30-day month.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="calculator-card" aria-labelledby="calc-heading">
+          <h3 id="calc-heading">Shop monthly calculator</h3>
+          <p class="calc-note">Move the slider or choose a shop size below to see what your shop would pay.</p>
+
+          <div class="calc-slider-group">
+            <div class="calc-slider-header">
+              <label for="sales-slider">Sales per day</label>
+              <strong class="calc-sales-display" id="calc-sales-display">40 sales / day</strong>
+            </div>
+
+            <input
+              type="range"
+              id="sales-slider"
+              class="calc-slider"
+              min="10"
+              max="200"
+              step="5"
+              value="40"
+            >
+
+            <div class="calc-range-ends" aria-hidden="true">
+              <span>10 sales</span>
+              <span>100 sales</span>
+              <span>200 sales</span>
+            </div>
+
+            <div class="calc-presets" role="group" aria-label="Shop size presets">
+              <button type="button" class="preset-btn" data-sales="20">Kiosk &middot; 20</button>
+              <button type="button" class="preset-btn is-active" data-sales="40">Provision &middot; 40</button>
+              <button type="button" class="preset-btn" data-sales="80">Mini-mart &middot; 80</button>
+              <button type="button" class="preset-btn" data-sales="150">Supermarket &middot; 150</button>
+            </div>
+          </div>
+
+          <div class="calc-outputs" aria-live="polite">
+            <div class="calc-output-box">
+              <span>Cost per day</span>
+              <strong id="calc-daily-cost">GH₵ 4.00</strong>
+            </div>
+            <div class="calc-output-box is-highlighted">
+              <span>30-day month</span>
+              <strong id="calc-monthly-cost">GH₵ 120.00</strong>
+            </div>
+          </div>
+
+          <p class="calc-footnote">Calculated at 10 pesewas per sale over 30 days. You only pay a few pesewas per sale recorded.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" aria-labelledby="pack-rule-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="pack-rule-heading">Why we bill sachet bags once instead of per single sachet</h2>
+          <p>Consider a standard bag of 30 sachet waters bought at GH₵ 7.00 and sold individually for GH₵ 15.00 total (GH₵ 8.00 profit).</p>
+        </div>
+
+        <div class="pack-compare">
+          <article class="pack-box">
+            <h3>What charging per single unit would do</h3>
+            <div class="pack-metric">~37% of your profit</div>
+            <p>Charging 10 pesewas on all 30 individual sachets would take GH₵ 3.00 out of GH₵ 8.00 profit — tempting attendants to skip recording small sales.</p>
+          </article>
+
+          <article class="pack-box pack-box--good">
+            <h3>The Nkabom Sales bag rule</h3>
+            <div class="pack-metric">~1.25% of your profit</div>
+            <p>Nkabom Sales still tracks all 30 single sachets in stock, while charging just <strong>10 pesewas once for the bag</strong> — keeping nearly 99% of your profit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div class="cta-copy">
+          <h2>Questions about how sales are counted?</h2>
+          <p>Read clear answers on our FAQ page or contact Joel directly for early testing access.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="faq.html" class="btn btn-outline-light">Read FAQ</a>
+          <a href="contact.html" class="btn btn-accent">Get early access</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-lockup brand-lockup--footer" aria-label="Back to Nkabom Sales home">
+          <img src="assets/logo-turquoise.png" alt="Nkabom" class="brand-mark-img" width="34" height="39" onerror="this.parentElement.classList.add('is-fallback');">
+          <span class="brand-mark-fallback" aria-hidden="true">Nkabom</span>
+          <span class="brand-product">Sales</span>
+        </a>
+        <p class="footer-origin">A product of Nkabom. Made in Kumasi, Ghana.</p>
+      </div>
+
+      <div class="footer-meta">
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="features.html">Features</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Early access</a>
+        </nav>
+        <p class="footer-copyright">&copy; <span id="footer-year">2026</span> Nkabom. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
