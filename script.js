@@ -8,8 +8,7 @@
      SETTINGS — edit these before you go live
      ------------------------------------------------------------------------ */
   var CONFIG = {
-    // TODO: Joel's real WhatsApp number in international format, digits only (e.g. 233241234567)
-    whatsappNumber: '233000000000',
+    whatsappNumber: '233248745662',
     // TODO: Joel's real email address
     email: 'hello@nkabomsales.example',
     // Link to the live Nkabom Sales web app

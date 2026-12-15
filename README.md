@@ -23,7 +23,7 @@ The fee rules on the site follow `src/utils/pricing.ts` in the app (`SYSTEM_FEE_
 
 Open `script.js` and edit `CONFIG` at the top:
 
-1. `whatsappNumber`: your WhatsApp number, digits only, e.g. `233241234567`.
+1. `whatsappNumber`: already set to `233248745662`. Change it here if your number changes.
 2. `email`: your contact email.
 3. Connect the waitlist (below).
 
