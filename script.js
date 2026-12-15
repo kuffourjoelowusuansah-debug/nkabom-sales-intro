@@ -1,144 +1,90 @@
+/* ==========================================================================
+   Nkabom Sales — intro site script (vanilla JS, no build step)
+   ========================================================================== */
 (function (root) {
   'use strict';
 
-  var PESEWAS_PER_SALE = 10;
+  /* ------------------------------------------------------------------------
+     SETTINGS — edit these before you go live
+     ------------------------------------------------------------------------ */
+  var CONFIG = {
+    // TODO: Joel's real WhatsApp number in international format, digits only (e.g. 233241234567)
+    whatsappNumber: '233000000000',
+    // TODO: Joel's real email address
+    email: 'hello@nkabomsales.example',
+    // Link to the live Nkabom Sales web app
+    appUrl: 'https://nkabom-sales.vercel.app',
+
+    // Waitlist storage. Fill in ONE of the two options below (see README.md).
+    // Option A — Supabase (same backend as the app). Run waitlist.sql first.
+    supabaseUrl: '',          // e.g. 'https://abcdxyz.supabase.co'
+    supabaseAnonKey: '',      // the public "anon" key (safe to use in the browser)
+    supabaseTable: 'waitlist',
+    // Option B — any form service that accepts a JSON POST (Formspree, Getform, Google Apps Script…)
+    formEndpoint: ''          // e.g. 'https://formspree.io/f/abcdwxyz'
+  };
+
+  /* ------------------------------------------------------------------------
+     Fee rules — mirror src/utils/pricing.ts in the Nkabom Sales app
+     ------------------------------------------------------------------------ */
+  var FEES = {
+    standardPesewas: 10,
+    largePesewas: 20,
+    largeAmountPesewas: 10000, // GH₵ 100.00 or more
+    largeItemCount: 10,        // 10 or more items in one sale
+    packPesewas: 10            // charged once when an opened bag/pack is used up
+  };
   var DAYS_PER_MONTH = 30;
 
-  // TODO: Replace with Joel's real WhatsApp number and email address
-  var CONTACT_WHATSAPP_NUMBER = '233000000000';
-  var CONTACT_EMAIL = 'hello@nkabomsales.example';
-
+  /* ------------------------------------------------------------------------
+     Demo shop catalogue (prices in pesewas)
+     ------------------------------------------------------------------------ */
   var SHOP_CATALOG = [
-    {
-      id: 'milo-400',
-      name: 'Milo Tin',
-      size: '400g',
-      price: 48.0,
-      stock: 14,
-      lowThreshold: 5,
-      aliases: ['melo', 'meelo', 'milo tin', 'chocolate']
-    },
-    {
-      id: 'milo-800',
-      name: 'Milo Refill Pack',
-      size: '800g',
-      price: 86.0,
-      stock: 6,
-      lowThreshold: 4,
-      aliases: ['melo', 'meelo', 'refill']
-    },
-    {
-      id: 'milo-20',
-      name: 'Milo Sachet',
-      size: '20g (single)',
-      price: 3.0,
-      stock: 42,
-      lowThreshold: 12,
-      packLabel: 'From 20-sachet strip',
-      aliases: ['melo', 'sashay', 'sachet']
-    },
-    {
-      id: 'sachet-water-unit',
-      name: 'Pure Sachet Water',
-      size: '500ml (single)',
-      price: 0.5,
-      stock: 24,
-      lowThreshold: 8,
-      packLabel: 'Counts as 1 bag for billing (30 in bag)',
-      aliases: ['water', 'pure water', 'sashay', 'sach']
-    },
-    {
-      id: 'frytol-5l',
-      name: 'Frytol Cooking Oil',
-      size: '5 litre gallon',
-      price: 215.0,
-      stock: 3,
-      lowThreshold: 4,
-      aliases: ['frytal', 'oil', 'gallon']
-    },
-    {
-      id: 'sachet-water-bag',
-      name: 'Pure Sachet Water Bag',
-      size: 'Bag of 30',
-      price: 15.0,
-      stock: 7,
-      lowThreshold: 3,
-      aliases: ['water', 'pure water', 'bag']
-    },
-    {
-      id: 'indomie-70',
-      name: 'Indomie Chicken',
-      size: '70g standard',
-      price: 7.5,
-      stock: 36,
-      lowThreshold: 10,
-      aliases: ['indome', 'endomi', 'noodles', 'indomie']
-    },
-    {
-      id: 'indomie-120',
-      name: 'Indomie Super Pack',
-      size: '120g large',
-      price: 12.0,
-      stock: 19,
-      lowThreshold: 6,
-      aliases: ['indome', 'endomi', 'noodles', 'superpack']
-    },
-    {
-      id: 'ideal-milk',
-      name: 'Ideal Evaporated Milk',
-      size: '160g tin',
-      price: 16.5,
-      stock: 22,
-      lowThreshold: 6,
-      aliases: ['milk', 'tin milk', 'idel']
-    },
-    {
-      id: 'peak-milk-sachet',
-      name: 'Peak Milk Powder',
-      size: '14g sachet',
-      price: 2.5,
-      stock: 50,
-      lowThreshold: 15,
-      packLabel: 'Sold single from packet',
-      aliases: ['milk', 'peek', 'sashay']
-    },
-    {
-      id: 'frytol-1l',
-      name: 'Frytol Cooking Oil',
-      size: '1 litre bottle',
-      price: 46.0,
-      stock: 8,
-      lowThreshold: 4,
-      aliases: ['frytal', 'oil', 'cooking oil']
-    },
-    {
-      id: 'gino-70',
-      name: 'Gino Tomato Paste',
-      size: '70g sachet',
-      price: 5.0,
-      stock: 38,
-      lowThreshold: 10,
-      aliases: ['jeeno', 'tomato', 'paste']
-    },
-    {
-      id: 'gino-400',
-      name: 'Gino Tomato Paste',
-      size: '400g tin',
-      price: 26.0,
-      stock: 9,
-      lowThreshold: 4,
-      aliases: ['jeeno', 'tomato', 'paste']
-    },
-    {
-      id: 'geisha-125',
-      name: 'Geisha Bath Soap',
-      size: '125g bar',
-      price: 11.0,
-      stock: 4,
-      lowThreshold: 5,
-      aliases: ['gesha', 'soap']
-    }
+    { id: 'milo-400', name: 'Milo Tin', size: '400g', price: 4800, stock: 14, low: 5, aliases: ['melo', 'meelo', 'chocolate'] },
+    { id: 'milo-800', name: 'Milo Refill Pack', size: '800g', price: 8600, stock: 6, low: 4, aliases: ['melo', 'meelo', 'refill'] },
+    { id: 'milo-20', name: 'Milo Sachet', size: '20g', price: 300, low: 12, aliases: ['melo', 'sashay', 'sachet'],
+      pack: { unitsPerPack: 20, sealed: 2, open: 2, label: 'strip of 20' } },
+    { id: 'water-unit', name: 'Pure Sachet Water', size: '500ml single', price: 50, low: 20, aliases: ['water', 'pure water', 'sashay', 'sach'],
+      pack: { unitsPerPack: 30, sealed: 4, open: 3, label: 'bag of 30' } },
+    { id: 'water-bag', name: 'Pure Sachet Water Bag', size: 'Bag of 30', price: 1500, stock: 7, low: 3, aliases: ['water', 'pure water', 'bag'] },
+    { id: 'frytol-5l', name: 'Frytol Cooking Oil', size: '5 litre gallon', price: 21500, stock: 3, low: 4, aliases: ['frytal', 'oil', 'gallon'] },
+    { id: 'frytol-1l', name: 'Frytol Cooking Oil', size: '1 litre bottle', price: 4600, stock: 8, low: 4, aliases: ['frytal', 'oil', 'cooking oil'] },
+    { id: 'indomie-70', name: 'Indomie Chicken', size: '70g', price: 750, stock: 36, low: 10, aliases: ['indome', 'endomi', 'noodles'] },
+    { id: 'indomie-120', name: 'Indomie Super Pack', size: '120g', price: 1200, stock: 19, low: 6, aliases: ['indome', 'endomi', 'noodles', 'superpack'] },
+    { id: 'ideal-milk', name: 'Ideal Evaporated Milk', size: '160g tin', price: 1650, stock: 22, low: 6, aliases: ['milk', 'tin milk', 'idel'] },
+    { id: 'peak-sachet', name: 'Peak Milk Powder', size: '14g sachet', price: 250, low: 10, aliases: ['milk', 'peek', 'sashay'],
+      pack: { unitsPerPack: 10, sealed: 3, open: 4, label: 'packet of 10' } },
+    { id: 'gino-70', name: 'Gino Tomato Paste', size: '70g sachet', price: 500, stock: 38, low: 10, aliases: ['jeeno', 'tomato', 'paste'] },
+    { id: 'gino-400', name: 'Gino Tomato Paste', size: '400g tin', price: 2600, stock: 9, low: 4, aliases: ['jeeno', 'tomato', 'paste'] },
+    { id: 'geisha-125', name: 'Geisha Bath Soap', size: '125g bar', price: 1100, stock: 4, low: 5, aliases: ['gesha', 'soap'] }
   ];
+
+  /* ------------------------------------------------------------------------
+     Helpers
+     ------------------------------------------------------------------------ */
+  function $(sel, ctx) {
+    return (ctx || document).querySelector(sel);
+  }
+
+  function $all(sel, ctx) {
+    return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
+  }
+
+  function formatCedis(pesewas) {
+    var num = Number(pesewas) / 100;
+    if (!isFinite(num) || num < 0) num = 0;
+    return 'GH₵ ' + num.toFixed(2);
+  }
+
+  function formatFee(pesewas) {
+    return pesewas >= 100 ? formatCedis(pesewas) : pesewas + 'p';
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
 
   function normalizeText(value) {
     return String(value || '')
@@ -157,35 +103,22 @@
     var curr = [];
     var i;
     var j;
-
-    for (j = 0; j <= n; j += 1) {
-      prev[j] = j;
-    }
+    for (j = 0; j <= n; j += 1) prev[j] = j;
     for (i = 1; i <= m; i += 1) {
       curr[0] = i;
       for (j = 1; j <= n; j += 1) {
         var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
-        curr[j] = Math.min(
-          curr[j - 1] + 1,
-          prev[j] + 1,
-          prev[j - 1] + cost
-        );
+        curr[j] = Math.min(curr[j - 1] + 1, prev[j] + 1, prev[j - 1] + cost);
       }
-      for (j = 0; j <= n; j += 1) {
-        prev[j] = curr[j];
-      }
+      for (j = 0; j <= n; j += 1) prev[j] = curr[j];
     }
     return prev[n];
   }
 
   function tokenMatchesWord(token, word) {
     if (!token || !word) return false;
-    if (word.indexOf(token) !== -1 || (word.length >= 3 && token.indexOf(word) !== -1)) {
-      return true;
-    }
-    if (token.length < 4 || word.length < 4) {
-      return false;
-    }
+    if (word.indexOf(token) !== -1 || (word.length >= 3 && token.indexOf(word) !== -1)) return true;
+    if (token.length < 4 || word.length < 4) return false;
     var maxEdits = token.length >= 6 ? 2 : 1;
     var slice = word.length > token.length + 1 ? word.slice(0, token.length + 1) : word;
     return editDistance(token, word) <= maxEdits || editDistance(token, slice) <= 1;
@@ -194,479 +127,686 @@
   function searchCatalog(items, query) {
     var list = Array.isArray(items) ? items : [];
     var cleaned = normalizeText(query);
-    if (!cleaned) {
-      return list.slice(0, 6);
-    }
+    if (!cleaned) return list.slice(0, 7);
 
     var queryTokens = cleaned.split(' ');
     var directMatches = [];
     var fuzzyMatches = [];
 
-    for (var i = 0; i < list.length; i += 1) {
-      var item = list[i];
-      var nameSizeText = normalizeText(item.name + ' ' + item.size);
-      var nameSizeWords = nameSizeText.split(' ');
-      var fullText = normalizeText(
-        [item.name, item.size, (item.aliases || []).join(' ')].join(' ')
-      );
+    list.forEach(function (item, i) {
+      var nameSizeWords = normalizeText(item.name + ' ' + item.size).split(' ');
+      var fullText = normalizeText([item.name, item.size, (item.aliases || []).join(' ')].join(' '));
       var words = fullText.split(' ');
 
-      var allDirect = true;
-      for (var d = 0; d < queryTokens.length; d += 1) {
-        var dToken = queryTokens[d];
-        var hitDirect = false;
-        for (var nw = 0; nw < nameSizeWords.length; nw += 1) {
-          if (nameSizeWords[nw].indexOf(dToken) !== -1) {
-            hitDirect = true;
-            break;
-          }
-        }
-        if (!hitDirect) {
-          allDirect = false;
-          break;
-        }
-      }
+      var allDirect = queryTokens.every(function (tok) {
+        return nameSizeWords.some(function (w) {
+          return w.indexOf(tok) !== -1;
+        });
+      });
 
       if (allDirect) {
-        var directScore = normalizeText(item.name).indexOf(cleaned) === 0 ? 4 : 2;
-        directMatches.push({ item: item, score: directScore, index: i });
-        continue;
+        directMatches.push({ item: item, score: normalizeText(item.name).indexOf(cleaned) === 0 ? 4 : 2, index: i });
+        return;
       }
 
-      var allMatched = true;
       var fuzzyScore = fullText.indexOf(cleaned) !== -1 ? 2 : 0;
-
-      for (var t = 0; t < queryTokens.length; t += 1) {
-        var qt = queryTokens[t];
-        var matchedToken = false;
+      var allMatched = queryTokens.every(function (qt) {
         for (var w = 0; w < words.length; w += 1) {
           if (tokenMatchesWord(qt, words[w])) {
-            matchedToken = true;
-            if (words[w].indexOf(qt) === 0) {
-              fuzzyScore += 2;
-            } else if (words[w].indexOf(qt) !== -1) {
-              fuzzyScore += 1;
-            }
-            break;
+            if (words[w].indexOf(qt) === 0) fuzzyScore += 2;
+            else if (words[w].indexOf(qt) !== -1) fuzzyScore += 1;
+            return true;
           }
         }
-        if (!matchedToken) {
-          allMatched = false;
-          break;
-        }
-      }
+        return false;
+      });
 
-      if (allMatched) {
-        fuzzyMatches.push({ item: item, score: fuzzyScore, index: i });
-      }
-    }
+      if (allMatched) fuzzyMatches.push({ item: item, score: fuzzyScore, index: i });
+    });
 
     var chosen = directMatches.length ? directMatches : fuzzyMatches;
     chosen.sort(function (a, b) {
-      if (b.score !== a.score) return b.score - a.score;
-      return a.index - b.index;
+      return b.score !== a.score ? b.score - a.score : a.index - b.index;
     });
-
     return chosen.map(function (entry) {
       return entry.item;
     });
   }
 
-  function formatCedis(amount) {
-    var num = Number(amount);
-    if (!isFinite(num) || num < 0) num = 0;
-    return 'GH\u20B5 ' + num.toFixed(2);
+  function unitsLeft(item) {
+    return item.pack ? item.pack.sealed * item.pack.unitsPerPack + item.pack.open : item.stock;
   }
 
-  function calculateMonthlyCost(salesPerDay, daysInMonth) {
-    var count = Number(salesPerDay);
-    if (!isFinite(count) || count < 0) count = 0;
-    var days = Number(daysInMonth) > 0 ? Number(daysInMonth) : DAYS_PER_MONTH;
-    var dailyFee = (count * PESEWAS_PER_SALE) / 100;
-    var monthlyFee = dailyFee * days;
+  /** Fee for a one-line sale of `qty` units, following the app's rules. */
+  function feeForSingleLineSale(item, qty) {
+    var count = qty || 1;
+    if (item.pack) {
+      // Single units from a bag: no per-sale fee; 10p when a bag is used up.
+      var finished = 0;
+      var open = item.pack.open;
+      var sealed = item.pack.sealed;
+      var remaining = count;
+      while (remaining > 0) {
+        if (open === 0) {
+          sealed -= 1;
+          open = item.pack.unitsPerPack;
+        }
+        if (remaining >= open) {
+          remaining -= open;
+          open = 0;
+          finished += 1;
+        } else {
+          open -= remaining;
+          remaining = 0;
+        }
+      }
+      return { fee: finished * FEES.packPesewas, packsFinished: finished, open: open, sealed: sealed };
+    }
+    var total = item.price * count;
+    var large = total >= FEES.largeAmountPesewas || count >= FEES.largeItemCount;
+    return { fee: large ? FEES.largePesewas : FEES.standardPesewas, large: large };
+  }
+
+  /* ------------------------------------------------------------------------
+     Header / mobile nav
+     ------------------------------------------------------------------------ */
+  function initHeaderNav() {
+    var toggle = $('#nav-toggle');
+    var panel = $('#mobile-nav');
+    if (!toggle || !panel) return;
+
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.hidden = !open;
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    $all('a', panel).forEach(function (link) {
+      link.addEventListener('click', function () {
+        setOpen(false);
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Hero phone demo
+     ------------------------------------------------------------------------ */
+  function initPhoneDemo() {
+    var input = $('#demo-search');
+    var list = $('#demo-list');
+    if (!input || !list) return;
+
+    var empty = $('#demo-empty');
+    var totalEl = $('#demo-total');
+    var feeEl = $('#demo-fee');
+    var countEl = $('#demo-count');
+    var netBtn = $('#demo-net');
+    var toast = $('#demo-toast');
+    var chips = $all('.app-chip');
+    var toastTimer = null;
+
+    var state;
+
+    function reset() {
+      state = {
+        items: SHOP_CATALOG.map(function (item) {
+          var copy = JSON.parse(JSON.stringify(item));
+          return copy;
+        }),
+        query: '',
+        total: 0,
+        fees: 0,
+        sales: 0,
+        offline: false,
+        queued: 0
+      };
+      input.value = '';
+    }
+
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('is-visible');
+      }, 2600);
+    }
+
+    function renderNet() {
+      if (!netBtn) return;
+      netBtn.classList.toggle('is-offline', state.offline);
+      netBtn.textContent = state.offline
+        ? 'Offline' + (state.queued ? ' · ' + state.queued + ' saved' : '')
+        : 'Online';
+      netBtn.setAttribute('aria-label', state.offline ? 'Offline. Tap to go back online' : 'Online. Tap to simulate losing data');
+    }
+
+    function render() {
+      var results = searchCatalog(state.items, state.query);
+      chips.forEach(function (chip) {
+        chip.classList.toggle('is-active', normalizeText(chip.getAttribute('data-q')) === normalizeText(state.query));
+      });
+
+      if (!results.length) {
+        list.innerHTML = '';
+        empty.hidden = false;
+      } else {
+        empty.hidden = true;
+        list.innerHTML = results
+          .map(function (item) {
+            var left = unitsLeft(item);
+            var cls = left <= 0 ? 'is-out' : left <= item.low ? 'is-low' : '';
+            var stockText = left <= 0 ? 'Out of stock' : left + ' left';
+            var packText = item.pack
+              ? '<span class="pack-pill">' + item.pack.sealed + ' sealed + ' + item.pack.open + ' loose</span>'
+              : '';
+            return (
+              '<li class="app-item">' +
+              '<div class="app-item-info">' +
+              '<span class="app-item-name">' + escapeHtml(item.name) + '</span>' +
+              '<div class="app-item-meta"><span>' + escapeHtml(item.size) + '</span>' +
+              '<span class="stock-pill ' + cls + '">' + stockText + '</span>' + packText + '</div>' +
+              '</div>' +
+              '<div class="app-item-right">' +
+              '<span class="app-price">' + formatCedis(item.price) + '</span>' +
+              '<button type="button" class="app-sell" data-id="' + item.id + '"' + (left <= 0 ? ' disabled' : '') +
+              ' aria-label="Sell one ' + escapeHtml(item.name + ' ' + item.size) + '">Sell 1</button>' +
+              '</div></li>'
+            );
+          })
+          .join('');
+      }
+
+      totalEl.textContent = formatCedis(state.total);
+      feeEl.textContent = formatFee(state.fees);
+      countEl.textContent = state.sales + (state.sales === 1 ? ' sale' : ' sales') + ' today';
+      renderNet();
+    }
+
+    function sell(id) {
+      var item = state.items.filter(function (it) {
+        return it.id === id;
+      })[0];
+      if (!item || unitsLeft(item) <= 0) return;
+
+      var outcome = feeForSingleLineSale(item, 1);
+      if (item.pack) {
+        item.pack.open = outcome.open;
+        item.pack.sealed = outcome.sealed;
+      } else {
+        item.stock -= 1;
+      }
+
+      state.total += item.price;
+      state.fees += outcome.fee;
+      state.sales += 1;
+      if (state.offline) state.queued += 1;
+
+      var msg;
+      if (item.pack) {
+        msg = outcome.packsFinished
+          ? item.pack.label.charAt(0).toUpperCase() + item.pack.label.slice(1) + ' used up — 10p pack fee recorded'
+          : 'Single sold from ' + item.pack.label + ' — no fee until the ' + item.pack.label.split(' ')[0] + ' is used up';
+      } else if (outcome.large) {
+        msg = 'Big sale (GH₵ 100+) — 20p fee recorded';
+      } else {
+        msg = 'Sale recorded — 10p fee';
+      }
+      if (state.offline) msg += ' · saved on phone';
+      if (unitsLeft(item) > 0 && unitsLeft(item) <= item.low) msg += ' · Low stock: ' + unitsLeft(item) + ' left';
+      showToast(msg);
+      render();
+    }
+
+    input.addEventListener('input', function () {
+      state.query = input.value;
+      render();
+    });
+
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest('.app-sell');
+      if (btn) sell(btn.getAttribute('data-id'));
+    });
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var q = chip.getAttribute('data-q');
+        state.query = normalizeText(state.query) === normalizeText(q) ? '' : q;
+        input.value = state.query;
+        render();
+      });
+    });
+
+    var clear = $('#demo-clear');
+    if (clear) {
+      clear.addEventListener('click', function () {
+        state.query = '';
+        input.value = '';
+        render();
+        input.focus();
+      });
+    }
+
+    var resetBtn = $('#demo-reset');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        reset();
+        render();
+        showToast('Demo reset');
+      });
+    }
+
+    if (netBtn) {
+      netBtn.addEventListener('click', function () {
+        if (state.offline) {
+          var n = state.queued;
+          state.offline = false;
+          state.queued = 0;
+          showToast(n ? n + (n === 1 ? ' sale' : ' sales') + ' synced to your shop backup' : 'Back online');
+        } else {
+          state.offline = true;
+          showToast('Data off — keep selling, everything saves on the phone');
+        }
+        render();
+      });
+    }
+
+    reset();
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
+     Features page: offline simulator
+     ------------------------------------------------------------------------ */
+  function initOfflineSimulator() {
+    var status = $('#sim-status');
+    var count = $('#sim-count');
+    var recordBtn = $('#sim-record');
+    var modeBtns = $all('[data-sim-mode]');
+    if (!status || !count || !recordBtn) return;
+
+    var offline = true;
+    var queued = 2;
+    var synced = 0;
+
+    function render() {
+      modeBtns.forEach(function (b) {
+        var active = (b.getAttribute('data-sim-mode') === 'offline') === offline;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      status.classList.toggle('is-offline', offline);
+      status.textContent = offline ? 'Offline · saving on this phone' : 'Online · backed up';
+      count.textContent = offline
+        ? queued + (queued === 1 ? ' sale' : ' sales') + ' waiting to sync'
+        : synced + (synced === 1 ? ' sale' : ' sales') + ' synced · nothing waiting';
+    }
+
+    modeBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var goOffline = b.getAttribute('data-sim-mode') === 'offline';
+        if (!goOffline && offline) {
+          synced += queued;
+          queued = 0;
+        }
+        offline = goOffline;
+        render();
+      });
+    });
+
+    recordBtn.addEventListener('click', function () {
+      if (offline) queued += 1;
+      else synced += 1;
+      render();
+    });
+
+    render();
+  }
+
+  /* ------------------------------------------------------------------------
+     Pricing calculator
+     ------------------------------------------------------------------------ */
+  function calculateMonthlyCost(salesPerDay, largeSharePct, packsPerDay) {
+    var sales = Math.max(0, Number(salesPerDay) || 0);
+    var share = Math.min(100, Math.max(0, Number(largeSharePct) || 0)) / 100;
+    var packs = Math.max(0, Number(packsPerDay) || 0);
+    var large = Math.round(sales * share);
+    var standard = sales - large;
+    var dailyPesewas = standard * FEES.standardPesewas + large * FEES.largePesewas + packs * FEES.packPesewas;
     return {
-      salesPerDay: count,
-      dailyFee: Number(dailyFee.toFixed(2)),
-      monthlyFee: Number(monthlyFee.toFixed(2)),
-      dailyFormatted: formatCedis(dailyFee),
-      monthlyFormatted: formatCedis(monthlyFee)
+      standard: standard,
+      large: large,
+      packs: packs,
+      dailyPesewas: dailyPesewas,
+      monthlyPesewas: dailyPesewas * DAYS_PER_MONTH,
+      standardMonthly: standard * FEES.standardPesewas * DAYS_PER_MONTH,
+      largeMonthly: large * FEES.largePesewas * DAYS_PER_MONTH,
+      packsMonthly: packs * FEES.packPesewas * DAYS_PER_MONTH
     };
   }
 
-  function buildEarlyAccessMessage(details) {
-    var info = details || {};
-    var shopType = String(info.shopType || 'Provision shop or mini-mart').trim();
-    var shopName = String(info.shopName || '').trim();
-    var location = String(info.location || '').trim();
-    var lines = ['Hello Joel, I would like early access to Nkabom Sales.'];
-    if (shopName) {
-      lines.push('Shop name: ' + shopName);
-    }
-    lines.push('Shop type: ' + shopType);
-    if (location) {
-      lines.push('Location: ' + location);
-    }
-    lines.push('Please let me know when testing starts.');
-    return lines.join('\n');
-  }
-
-  function cloneCatalog() {
-    return SHOP_CATALOG.map(function (item) {
-      return {
-        id: item.id,
-        name: item.name,
-        size: item.size,
-        price: item.price,
-        stock: item.stock,
-        lowThreshold: item.lowThreshold,
-        packLabel: item.packLabel || '',
-        aliases: item.aliases.slice()
-      };
-    });
-  }
-
-  function initHeaderNav() {
-    var footerYear = document.getElementById('footer-year');
-    if (footerYear) {
-      footerYear.textContent = String(new Date().getFullYear());
-    }
-
-    var navToggle = document.getElementById('nav-toggle');
-    var mobileNav = document.getElementById('mobile-nav');
-    if (!navToggle || !mobileNav) return;
-
-    navToggle.addEventListener('click', function () {
-      var isOpen = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-      navToggle.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
-      mobileNav.hidden = isOpen;
-    });
-
-    var mobileLinks = mobileNav.querySelectorAll('a');
-    for (var i = 0; i < mobileLinks.length; i += 1) {
-      mobileLinks[i].addEventListener('click', function () {
-        navToggle.setAttribute('aria-expanded', 'false');
-        navToggle.setAttribute('aria-label', 'Open menu');
-        mobileNav.hidden = true;
-      });
-    }
-  }
-
-  function initHeroDemo() {
-    var searchInput = document.getElementById('demo-search-input');
-    var resultsList = document.getElementById('demo-results-list');
-    if (!searchInput || !resultsList) return;
-
-    var catalog = cloneCatalog();
-    var demoSalesCount = 0;
-    var demoTotalEarned = 0;
-
-    var resultsCountEl = document.getElementById('demo-results-count');
-    var emptyBox = document.getElementById('demo-empty');
-    var emptyText = document.getElementById('demo-empty-text');
-    var clearBtn = document.getElementById('demo-clear-btn');
-    var resetBtn = document.getElementById('demo-reset-btn');
-    var totalEarnedEl = document.getElementById('demo-total-earned');
-    var salesCountEl = document.getElementById('demo-sales-count');
-    var quickBtns = document.querySelectorAll('.demo-quick-btn');
-
-    function updateQuickHighlights(activeQuery) {
-      var clean = normalizeText(activeQuery);
-      for (var i = 0; i < quickBtns.length; i += 1) {
-        var btnQuery = normalizeText(quickBtns[i].getAttribute('data-query'));
-        if (clean && clean === btnQuery) {
-          quickBtns[i].classList.add('is-active');
-        } else {
-          quickBtns[i].classList.remove('is-active');
-        }
-      }
-    }
-
-    function renderDemo() {
-      var query = searchInput.value || '';
-      var matches = searchCatalog(catalog, query);
-      var visible = matches.slice(0, 5);
-
-      updateQuickHighlights(query);
-      resultsList.innerHTML = '';
-
-      if (resultsCountEl) {
-        if (!normalizeText(query)) {
-          resultsCountEl.textContent = 'Showing ' + visible.length + ' of ' + catalog.length + ' sample shop items';
-        } else {
-          resultsCountEl.textContent = matches.length + (matches.length === 1 ? ' item matched' : ' items matched');
-        }
-      }
-
-      if (!visible.length) {
-        if (emptyBox && emptyText) {
-          emptyText.textContent = 'No item matched \u201C' + query.trim() + '\u201D. Try \u201Cmilo\u201D, \u201Cmilk\u201D, or \u201Csachet\u201D.';
-          emptyBox.hidden = false;
-        }
-      } else {
-        if (emptyBox) emptyBox.hidden = true;
-
-        for (var i = 0; i < visible.length; i += 1) {
-          var item = visible[i];
-          var li = document.createElement('li');
-          li.className = 'demo-item';
-
-          var info = document.createElement('div');
-          info.className = 'demo-item-info';
-
-          var title = document.createElement('div');
-          title.className = 'demo-item-title';
-
-          var nameSpan = document.createElement('span');
-          nameSpan.textContent = item.name;
-          var sizeSpan = document.createElement('span');
-          sizeSpan.className = 'demo-item-size';
-          sizeSpan.textContent = '\u00B7 ' + item.size;
-          title.appendChild(nameSpan);
-          title.appendChild(sizeSpan);
-
-          var stock = document.createElement('div');
-          stock.className = 'demo-item-stock';
-          if (item.stock <= 0) {
-            stock.className += ' is-out';
-            stock.textContent = 'Out of stock';
-          } else if (item.stock <= item.lowThreshold) {
-            stock.className += ' is-low';
-            stock.textContent = 'Low stock \u00B7 ' + item.stock + ' left';
-          } else {
-            stock.textContent = item.stock + ' in stock';
-          }
-          if (item.packLabel) {
-            stock.textContent += ' \u00B7 ' + item.packLabel;
-          }
-
-          info.appendChild(title);
-          info.appendChild(stock);
-
-          var actions = document.createElement('div');
-          actions.className = 'demo-item-actions';
-
-          var priceTag = document.createElement('span');
-          priceTag.className = 'price-tag';
-          priceTag.textContent = formatCedis(item.price);
-
-          var sellBtn = document.createElement('button');
-          sellBtn.type = 'button';
-          sellBtn.className = 'demo-sell-btn';
-          sellBtn.setAttribute('data-item-id', item.id);
-          sellBtn.setAttribute('aria-label', 'Record 1 sale of ' + item.name + ' ' + item.size);
-          sellBtn.textContent = item.stock > 0 ? 'Sell 1' : 'Empty';
-          sellBtn.disabled = item.stock <= 0;
-
-          actions.appendChild(priceTag);
-          actions.appendChild(sellBtn);
-
-          li.appendChild(info);
-          li.appendChild(actions);
-          resultsList.appendChild(li);
-        }
-      }
-
-      if (totalEarnedEl) totalEarnedEl.textContent = formatCedis(demoTotalEarned);
-      if (salesCountEl) {
-        salesCountEl.textContent = demoSalesCount + (demoSalesCount === 1 ? ' sale recorded' : ' sales recorded');
-      }
-    }
-
-    searchInput.addEventListener('input', renderDemo);
-
-    resultsList.addEventListener('click', function (event) {
-      var target = event.target;
-      if (!target || !target.closest) return;
-      var btn = target.closest('.demo-sell-btn');
-      if (!btn) return;
-      var itemId = btn.getAttribute('data-item-id');
-      for (var i = 0; i < catalog.length; i += 1) {
-        if (catalog[i].id === itemId && catalog[i].stock > 0) {
-          catalog[i].stock -= 1;
-          demoSalesCount += 1;
-          demoTotalEarned += catalog[i].price;
-          break;
-        }
-      }
-      renderDemo();
-    });
-
-    for (var q = 0; q < quickBtns.length; q += 1) {
-      quickBtns[q].addEventListener('click', function () {
-        searchInput.value = this.getAttribute('data-query') || '';
-        renderDemo();
-        searchInput.focus();
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener('click', function () {
-        searchInput.value = '';
-        renderDemo();
-        searchInput.focus();
-      });
-    }
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        catalog = cloneCatalog();
-        demoSalesCount = 0;
-        demoTotalEarned = 0;
-        searchInput.value = '';
-        renderDemo();
-      });
-    }
-
-    renderDemo();
-  }
-
-  function initOfflineSimulator() {
-    var modeBtns = document.querySelectorAll('.sim-mode-btn');
-    var recordBtn = document.getElementById('sim-record-btn');
-    var statusText = document.getElementById('sim-queue-status');
-    var countText = document.getElementById('sim-queue-count');
-    if (!modeBtns.length || !recordBtn || !statusText || !countText) return;
-
-    var isOffline = true;
-    var queuedSales = 2;
-
-    function renderSim() {
-      for (var i = 0; i < modeBtns.length; i += 1) {
-        var mode = modeBtns[i].getAttribute('data-mode');
-        if ((mode === 'offline' && isOffline) || (mode === 'online' && !isOffline)) {
-          modeBtns[i].classList.add('is-active');
-        } else {
-          modeBtns[i].classList.remove('is-active');
-        }
-      }
-
-      if (isOffline) {
-        statusText.className = 'offline-queue-state is-offline';
-        statusText.textContent = 'Offline \u00B7 Saved safely on your Android phone';
-        countText.textContent = queuedSales + (queuedSales === 1 ? ' sale waiting to sync' : ' sales waiting to sync');
-      } else {
-        queuedSales = 0;
-        statusText.className = 'offline-queue-state';
-        statusText.textContent = 'Back online \u00B7 All shop records synced';
-        countText.textContent = '0 waiting to sync';
-      }
-    }
-
-    for (var i = 0; i < modeBtns.length; i += 1) {
-      modeBtns[i].addEventListener('click', function () {
-        isOffline = this.getAttribute('data-mode') === 'offline';
-        renderSim();
-      });
-    }
-
-    recordBtn.addEventListener('click', function () {
-      if (isOffline) {
-        queuedSales += 1;
-      }
-      renderSim();
-    });
-
-    renderSim();
+  function setRangeFill(range) {
+    var min = Number(range.min) || 0;
+    var max = Number(range.max) || 100;
+    var pct = ((Number(range.value) - min) / (max - min)) * 100;
+    range.style.setProperty('--fill', pct + '%');
   }
 
   function initPricingCalculator() {
-    var slider = document.getElementById('sales-slider');
-    if (!slider) return;
+    var sales = $('#calc-sales');
+    var share = $('#calc-large');
+    var packs = $('#calc-packs');
+    if (!sales || !share || !packs) return;
 
-    var salesDisplay = document.getElementById('calc-sales-display');
-    var dailyCostEl = document.getElementById('calc-daily-cost');
-    var monthlyCostEl = document.getElementById('calc-monthly-cost');
-    var presetBtns = document.querySelectorAll('.preset-btn');
+    var presets = $all('.preset');
 
-    function updateCalculator(value) {
-      var res = calculateMonthlyCost(value, DAYS_PER_MONTH);
-      if (salesDisplay) salesDisplay.textContent = res.salesPerDay + ' sales / day';
-      if (dailyCostEl) dailyCostEl.textContent = res.dailyFormatted;
-      if (monthlyCostEl) monthlyCostEl.textContent = res.monthlyFormatted;
-      for (var p = 0; p < presetBtns.length; p += 1) {
-        var presetVal = Number(presetBtns[p].getAttribute('data-sales'));
-        if (presetVal === res.salesPerDay) {
-          presetBtns[p].classList.add('is-active');
-        } else {
-          presetBtns[p].classList.remove('is-active');
-        }
-      }
-    }
-
-    slider.addEventListener('input', function () {
-      updateCalculator(this.value);
-    });
-    updateCalculator(slider.value);
-
-    for (var p = 0; p < presetBtns.length; p += 1) {
-      presetBtns[p].addEventListener('click', function () {
-        var val = this.getAttribute('data-sales');
-        if (val) {
-          slider.value = val;
-          updateCalculator(val);
-        }
+    function update() {
+      [sales, share, packs].forEach(setRangeFill);
+      var r = calculateMonthlyCost(sales.value, share.value, packs.value);
+      $('#calc-sales-out').textContent = sales.value + ' / day';
+      $('#calc-large-out').textContent = share.value + '%';
+      $('#calc-packs-out').textContent = packs.value + ' / day';
+      $('#calc-monthly').textContent = formatCedis(r.monthlyPesewas);
+      $('#calc-daily').textContent = formatCedis(r.dailyPesewas) + ' a day';
+      $('#calc-b-standard').textContent = formatCedis(r.standardMonthly);
+      $('#calc-b-large').textContent = formatCedis(r.largeMonthly);
+      $('#calc-b-packs').textContent = formatCedis(r.packsMonthly);
+      $('#calc-b-standard-label').textContent = r.standard + ' everyday sales × 10p';
+      $('#calc-b-large-label').textContent = r.large + ' big sales × 20p';
+      $('#calc-b-packs-label').textContent = r.packs + ' bags used up × 10p';
+      presets.forEach(function (p) {
+        p.classList.toggle(
+          'is-active',
+          p.getAttribute('data-sales') === sales.value &&
+            p.getAttribute('data-large') === share.value &&
+            p.getAttribute('data-packs') === packs.value
+        );
       });
     }
+
+    [sales, share, packs].forEach(function (r) {
+      r.addEventListener('input', update);
+    });
+
+    presets.forEach(function (p) {
+      p.addEventListener('click', function () {
+        sales.value = p.getAttribute('data-sales');
+        share.value = p.getAttribute('data-large');
+        packs.value = p.getAttribute('data-packs');
+        update();
+      });
+    });
+
+    update();
   }
 
-  function initContactBuilder() {
-    var shopTypeEl = document.getElementById('contact-shop-type');
-    var shopNameEl = document.getElementById('contact-shop-name');
-    var locationEl = document.getElementById('contact-location');
-    var previewEl = document.getElementById('contact-preview');
-    var waBtn = document.getElementById('contact-whatsapp-btn');
-    var emailBtn = document.getElementById('contact-email-btn');
+  /* ------------------------------------------------------------------------
+     Waitlist
+     ------------------------------------------------------------------------ */
+  var SHOP_TYPE_LABELS = {
+    container: 'Container / Kiosk',
+    provision: 'Provision Shop',
+    minimart: 'Mini-mart',
+    supermarket: 'Small Supermarket'
+  };
 
-    if (!shopTypeEl || !previewEl || !waBtn || !emailBtn) return;
+  function normalizeGhanaPhone(raw) {
+    var digits = String(raw || '').replace(/\D/g, '');
+    if (digits.indexOf('233') === 0) digits = digits.slice(3);
+    if (digits.charAt(0) === '0') digits = digits.slice(1);
+    return digits.length === 9 ? '+233' + digits : '';
+  }
 
-    function updateLinks() {
-      var msg = buildEarlyAccessMessage({
-        shopType: shopTypeEl.value,
-        shopName: shopNameEl ? shopNameEl.value : '',
-        location: locationEl ? locationEl.value : ''
+  function buildWaitlistMessage(d) {
+    var lines = ['Hello Joel, I would like to join the Nkabom Sales waitlist.', ''];
+    lines.push('Name: ' + d.name);
+    lines.push('Phone: ' + d.phone);
+    if (d.shop_name) lines.push('Shop: ' + d.shop_name);
+    lines.push('Shop type: ' + (SHOP_TYPE_LABELS[d.shop_type] || d.shop_type));
+    if (d.location) lines.push('Location: ' + d.location);
+    if (d.daily_sales) lines.push('Sales per day: ' + d.daily_sales);
+    if (d.current_method) lines.push('How I track sales now: ' + d.current_method);
+    return lines.join('\n');
+  }
+
+  function whatsappLink(text) {
+    return 'https://wa.me/' + CONFIG.whatsappNumber + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+
+  function emailLink(subject, body) {
+    return 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+
+  function submitWaitlist(payload) {
+    if (!root.fetch) return Promise.resolve('manual');
+
+    if (CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
+      return fetch(CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + CONFIG.supabaseTable, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: CONFIG.supabaseAnonKey,
+          Authorization: 'Bearer ' + CONFIG.supabaseAnonKey,
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        // 409 = this phone number is already on the list; treat as success.
+        if (res.ok || res.status === 409) return 'saved';
+        throw new Error('Supabase responded ' + res.status);
       });
-      previewEl.textContent = msg;
-      waBtn.href = 'https://wa.me/' + CONTACT_WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
-      emailBtn.href =
-        'mailto:' +
-        CONTACT_EMAIL +
-        '?subject=' +
-        encodeURIComponent('Early access request for Nkabom Sales') +
-        '&body=' +
-        encodeURIComponent(msg);
     }
 
-    shopTypeEl.addEventListener('change', updateLinks);
-    if (shopNameEl) shopNameEl.addEventListener('input', updateLinks);
-    if (locationEl) locationEl.addEventListener('input', updateLinks);
-    updateLinks();
+    if (CONFIG.formEndpoint) {
+      return fetch(CONFIG.formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (res.ok) return 'saved';
+        throw new Error('Form endpoint responded ' + res.status);
+      });
+    }
+
+    return Promise.resolve('manual');
+  }
+
+  function initWaitlistForms() {
+    $all('form.waitlist-form').forEach(function (form) {
+      var card = form.closest('.waitlist-card');
+      var success = card ? $('.waitlist-success', card) : null;
+      var submitBtn = $('button[type="submit"]', form);
+      var submitLabel = submitBtn ? submitBtn.innerHTML : '';
+
+      function fieldError(name, msg) {
+        var el = form.elements[name];
+        var err = $('[data-error-for="' + name + '"]', form);
+        if (el && el.setAttribute && !el.length) el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        if (err) err.textContent = msg || '';
+        return !msg;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        // Honeypot: bots fill hidden fields, people do not.
+        if (form.elements.company && form.elements.company.value) return;
+
+        var get = function (n) {
+          var el = form.elements[n];
+          return el ? String(el.value || '').trim() : '';
+        };
+
+        var name = get('name');
+        var phone = normalizeGhanaPhone(get('phone'));
+        var shopType = get('shop_type');
+
+        var ok = true;
+        ok = fieldError('name', name ? '' : 'Please enter your name.') && ok;
+        ok = fieldError('phone', phone ? '' : 'Enter a Ghana number, e.g. 024 123 4567.') && ok;
+        ok = fieldError('shop_type', shopType ? '' : 'Choose the type of shop you run.') && ok;
+        if (!ok) {
+          var firstBad = $('[aria-invalid="true"]', form) || $('[data-error-for="shop_type"]:not(:empty)', form);
+          if (firstBad && firstBad.focus) firstBad.focus();
+          return;
+        }
+
+        var payload = {
+          name: name,
+          phone: phone,
+          shop_name: get('shop_name') || null,
+          shop_type: shopType,
+          location: get('location') || null,
+          daily_sales: get('daily_sales') || null,
+          current_method: get('current_method') || null,
+          source: form.getAttribute('data-source') || 'website'
+        };
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Joining…';
+        }
+
+        submitWaitlist(payload)
+          .catch(function () {
+            return 'manual';
+          })
+          .then(function (result) {
+            var message = buildWaitlistMessage(payload);
+            try {
+              localStorage.setItem('nkabom_waitlist_joined', JSON.stringify({ at: Date.now(), result: result }));
+            } catch (err) {}
+
+            if (success) {
+              var title = $('.waitlist-success-title', success);
+              var text = $('.waitlist-success-text', success);
+              var icon = $('.success-icon', success);
+              var wa = $('.waitlist-wa', success);
+              var mail = $('.waitlist-mail', success);
+              var firstName = escapeHtml(name.split(' ')[0]);
+
+              if (result === 'saved') {
+                title.innerHTML = 'You’re on the list, ' + firstName + '!';
+                text.textContent =
+                  'Joel will reach out on ' + phone + ' when early shop testing opens near you. Want to say hello now? Send a quick WhatsApp.';
+                icon.classList.remove('is-pending');
+              } else {
+                title.innerHTML = 'One last step, ' + firstName;
+                text.textContent =
+                  'Tap below to send your details to Joel on WhatsApp (or by email). That puts you on the Nkabom Sales waitlist.';
+                icon.classList.add('is-pending');
+              }
+              if (wa) wa.href = whatsappLink(message);
+              if (mail) mail.href = emailLink('Nkabom Sales waitlist', message);
+
+              form.hidden = true;
+              var intro = card ? $('.waitlist-intro', card) : null;
+              if (intro) intro.hidden = true;
+              success.hidden = false;
+              success.setAttribute('tabindex', '-1');
+              success.focus();
+            }
+          })
+          .then(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = submitLabel;
+            }
+          });
+      });
+
+      form.addEventListener('input', function (e) {
+        if (e.target && e.target.name) fieldError(e.target.name, '');
+      });
+      form.addEventListener('change', function (e) {
+        if (e.target && e.target.name) fieldError(e.target.name, '');
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Contact links, app links, year, reveal-on-scroll
+     ------------------------------------------------------------------------ */
+  function initLinks() {
+    var hello = 'Hello Joel, I have a question about Nkabom Sales.';
+    $all('[data-link="whatsapp"]').forEach(function (a) {
+      a.href = whatsappLink(a.getAttribute('data-text') || hello);
+    });
+    $all('[data-link="email"]').forEach(function (a) {
+      a.href = emailLink('Nkabom Sales', a.getAttribute('data-text') || hello);
+    });
+    $all('[data-link="app"]').forEach(function (a) {
+      a.href = CONFIG.appUrl;
+    });
+    $all('[data-email-text]').forEach(function (el) {
+      el.textContent = CONFIG.email;
+    });
+    var year = $('#footer-year');
+    if (year) year.textContent = String(new Date().getFullYear());
+  }
+
+  function initReveal() {
+    var els = $all('.reveal');
+    if (!('IntersectionObserver' in root)) {
+      els.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+      return;
+    }
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+    els.forEach(function (el) {
+      io.observe(el);
+    });
   }
 
   function initSite() {
-    if (typeof document === 'undefined') return;
     initHeaderNav();
-    initHeroDemo();
+    initLinks();
+    initPhoneDemo();
     initOfflineSimulator();
     initPricingCalculator();
-    initContactBuilder();
+    initWaitlistForms();
+    initReveal();
+  }
+
+  // Exposed for quick testing in the browser console / Node.
+  var api = {
+    searchCatalog: searchCatalog,
+    calculateMonthlyCost: calculateMonthlyCost,
+    feeForSingleLineSale: feeForSingleLineSale,
+    normalizeGhanaPhone: normalizeGhanaPhone,
+    formatCedis: formatCedis
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.NkabomSalesSite = api;
   }
 
   if (typeof document !== 'undefined') {
+    document.documentElement.classList.add('js');
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initSite);
     } else {
       initSite();
     }
   }
-
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-      SHOP_CATALOG: SHOP_CATALOG,
-      searchCatalog: searchCatalog,
-      calculateMonthlyCost: calculateMonthlyCost,
-      formatCedis: formatCedis,
-      buildEarlyAccessMessage: buildEarlyAccessMessage
-    };
-  }
-})(typeof window !== 'undefined' ? window : globalThis);
+})(typeof window !== 'undefined' ? window : this);
