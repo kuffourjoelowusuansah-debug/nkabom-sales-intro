@@ -2,34 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Features — Nkabom Sales</title>
-  <meta name="description" content="Explore all six Nkabom Sales features: instant price search, stock in and out, low-stock alerts, offline mode, pack-to-unit billing, and daily summaries.">
-
-  <!-- TODO: Replace https://nkabomsales.example with your real domain once live -->
+  <meta name="description" content="Typo-proof price search, automatic stock counts, pack-to-single-unit tracking, low-stock alerts, daily reports and offline-first selling for Ghanaian shops.">
+  <meta name="theme-color" content="#2563EB">
+  <!-- TODO: Replace https://nkabomsales.example with the real domain once live -->
   <link rel="canonical" href="https://nkabomsales.example/features.html">
+  <meta property="og:title" content="Features — Nkabom Sales">
+  <meta property="og:description" content="Typo-proof price search, automatic stock counts, pack-to-single-unit tracking, low-stock alerts, daily reports and offline-first selling for Ghanaian shops.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icon-512.png">
+  <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="icon" type="image/svg+xml" href="assets/nkabom-mark.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body id="top">
+<body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-lockup" aria-label="Nkabom Sales home">
-        <img src="assets/logo-turquoise.png" alt="Nkabom" class="brand-mark-img" width="26" height="30" onerror="this.parentElement.classList.add('is-fallback');">
-        <span class="brand-mark-fallback" aria-hidden="true">Nkabom</span>
-        <span class="brand-product">Sales</span>
-      </a>
+      <a href="index.html" class="brand" aria-label="Nkabom Sales home">
+          <img src="assets/nkabom-mark.svg" alt="" class="brand-mark" width="34" height="34">
+          <span class="brand-word">Nkabom <span>Sales</span></span>
+        </a>
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <a href="index.html" class="nav-link">Home</a>
@@ -39,13 +43,10 @@
       </nav>
 
       <div class="header-actions">
-        <a href="contact.html" class="btn btn-primary btn-sm header-cta">Get early access</a>
+        <a href="https://nkabom-sales.vercel.app" data-link="app" class="btn btn-sm btn-secondary header-app-link" target="_blank" rel="noopener noreferrer">Open the app</a>
+        <a href="waitlist.html" class="btn btn-sm btn-primary">Join waitlist</a>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
       </div>
     </div>
@@ -56,7 +57,10 @@
         <a href="features.html" class="mobile-nav-link" aria-current="page">Features</a>
         <a href="pricing.html" class="mobile-nav-link">Pricing</a>
         <a href="faq.html" class="mobile-nav-link">FAQ</a>
-        <a href="contact.html" class="btn btn-primary mobile-nav-cta">Get early access</a>
+        <a href="waitlist.html" class="mobile-nav-link">Waitlist</a>
+        <div class="mobile-nav-ctas">
+          <a href="https://nkabom-sales.vercel.app" data-link="app" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Open the app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+        </div>
       </div>
     </div>
   </header>
@@ -67,259 +71,185 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Home</a>
           <span aria-hidden="true">/</span>
-          <span>Features</span>
+          <span aria-current="page">Features</span>
         </nav>
         <h1>Built for busy Ghanaian counters, not office spreadsheets.</h1>
-        <p class="page-hero-lead">
-          Six practical tools focused on looking up prices quickly, tracking stock accurately, and keeping your counter working when internet or electricity cuts out.
-        </p>
-
-        <div class="subnav-anchors">
-          <a href="#offline-simulator">Offline counter preview</a>
-          <a href="#all-features">All 6 core features</a>
-          <a href="#who-its-for">Shop types</a>
-          <a href="#how-it-works">How it works</a>
+        <p class="page-hero-lead">Everything inside Nkabom Sales is there to help you quote the right price, keep count of your stock, and know what you earned, with or without network.</p>
+        <div class="anchor-pills">
+          <a href="#offline">Offline demo</a>
+          <a href="#features">All features</a>
+          <a href="#shops">Who it&rsquo;s for</a>
         </div>
       </div>
     </section>
 
-    <section class="section section-surface" id="offline-simulator" aria-labelledby="sim-heading">
+    <section class="section" id="offline" style="padding-top:1rem" aria-labelledby="sim-heading">
       <div class="container">
-        <div class="offline-sim">
-          <div class="offline-sim-head">
-            <div>
-              <h2 id="sim-heading">See how offline-first recording works</h2>
-              <p>Flip between “Offline (light out)” and “Back online” to see how Nkabom Sales handles unstable data.</p>
-            </div>
-            <div class="sim-toggle-group" role="group" aria-label="Connection state simulator">
-              <button type="button" class="sim-mode-btn is-active" data-mode="offline">Offline (light out)</button>
-              <button type="button" class="sim-mode-btn" data-mode="online">Back online</button>
-            </div>
+        <div class="sim reveal">
+          <div>
+            <h2 id="sim-heading">See how offline selling works</h2>
+            <p>Switch between &ldquo;Light off&rdquo; and &ldquo;Back online&rdquo;. Sales recorded offline wait safely on the phone, then back up when the network returns.</p>
           </div>
-
-          <div class="offline-queue-box">
-            <div>
-              <div class="offline-queue-state is-offline" id="sim-queue-status" aria-live="polite">Offline &middot; Saved safely on your Android phone</div>
-              <div id="sim-queue-count" aria-live="polite">2 sales waiting to sync</div>
+          <div>
+            <div class="segmented" role="group" aria-label="Connection">
+              <button type="button" data-sim-mode="offline" class="is-active" aria-pressed="true">Light off, no data</button>
+              <button type="button" data-sim-mode="online" aria-pressed="false">Back online</button>
             </div>
-            <button type="button" class="btn btn-accent btn-sm" id="sim-record-btn">Record sample sale (GH₵ 15.00)</button>
+            <div class="sim-panel" style="margin-top:1rem">
+              <div>
+                <div class="sim-status is-offline" id="sim-status" aria-live="polite">Offline &middot; saving on this phone</div>
+                <div class="sim-count" id="sim-count" aria-live="polite">2 sales waiting to sync</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="sim-record">Record a GH&#8373; 15.00 sale</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="all-features" aria-labelledby="all-features-heading">
+    <section class="section section-white" id="features" aria-labelledby="features-heading">
       <div class="container">
-        <div class="section-head">
-          <h2 id="all-features-heading">The six tools inside Nkabom Sales</h2>
-          <p>Nothing bloated or confusing for attendants — just what keeps a shop running smoothly every day.</p>
+        <div class="section-head reveal">
+          <span class="section-kicker">Features</span>
+          <h2 id="features-heading">Everything a small shop needs. Nothing it doesn&rsquo;t.</h2>
+        </div>
+        <div class="feature-list">
+
+          <article class="feature-row reveal">
+            <div>
+              <span class="feature-tag">Sell</span>
+              <h3>Instant price search, even with typos</h3>
+              <p>Type two or three letters and the price and stock appear. Spellings like &ldquo;indome&rdquo; or &ldquo;melo&rdquo; still match. Tap items into a basket, then record the sale as cash or MoMo.</p>
+              <ul><li>Every size listed separately</li><li>Basket for customers buying many items</li><li>Cash and Mobile Money sales</li></ul>
+            </div>
+            <div class="mini"><div class="mini-row"><span>Search: <strong>&ldquo;indome&rdquo;</strong></span><span class="muted">2 matches</span></div><div class="mini-row"><span>Indomie Chicken <span class="muted">70g</span></span><span class="mini-price">GH&#8373; 7.50</span></div><div class="mini-row"><span>Indomie Super Pack <span class="muted">120g</span></span><span class="mini-price">GH&#8373; 12.00</span></div></div>
+          </article>
+          <article class="feature-row reveal">
+            <div>
+              <span class="feature-tag">Stock</span>
+              <h3>Stock in, stock out, done automatically</h3>
+              <p>Record new goods when they arrive and stock goes down by itself after every sale. Change a price in seconds when your supplier changes theirs.</p>
+              <ul><li>Restock and price updates</li><li>Stock movement history</li><li>Cost price and selling price per item</li></ul>
+            </div>
+            <div class="mini"><div class="mini-row"><span>Morning count &middot; Milo Tin 400g</span><strong>14</strong></div><div class="mini-row"><span>New stock delivered</span><strong style="color:var(--green)">+12</strong></div><div class="mini-row"><span>Sold today</span><strong style="color:var(--red)">&minus;5</strong></div><div class="mini-row"><span>Left on shelf</span><strong>21 tins</strong></div></div>
+          </article>
+          <article class="feature-row reveal">
+            <div>
+              <span class="feature-tag">Packs &amp; singles</span>
+              <h3>Bags, packs and single units</h3>
+              <p>Buy sachet water by the bag and sell by the sachet? Mark it as a pack item. Nkabom Sales keeps count of sealed bags and loose units, opens a new bag when one runs out, and lets you sell a full bag at its own price.</p>
+              <ul><li>Sealed packs and loose units counted separately</li><li>Separate price for a full pack</li><li>&ldquo;Open pack&rdquo; moves a sealed bag to the counter</li></ul>
+            </div>
+            <div class="mini"><div class="mini-row"><span>Pure Sachet Water &middot; bag of 30</span><span class="badge badge-blue">Pack item</span></div><div class="mini-row"><span>Sealed bags</span><strong>4</strong></div><div class="mini-row"><span>Loose sachets on counter</span><strong>17</strong></div><div class="mini-row"><span>Total sachets</span><strong>137</strong></div></div>
+          </article>
+          <article class="feature-row reveal">
+            <div>
+              <span class="feature-tag">Alerts</span>
+              <h3>Low-stock warnings before the shelf is empty</h3>
+              <p>Set the level at which each item should warn you. See everything running low in one list before you go to the market.</p>
+              <ul><li>Your own alert level per item</li><li>Out-of-stock items clearly marked</li></ul>
+            </div>
+            <div class="mini"><div class="mini-row"><span><strong>Frytol Cooking Oil</strong> <span class="muted">5L</span></span><span class="badge badge-amber">3 left</span></div><div class="mini-row"><span><strong>Geisha Bath Soap</strong> <span class="muted">125g</span></span><span class="badge badge-amber">4 left</span></div><div class="mini-row"><span><strong>Milo Refill Pack</strong> <span class="muted">800g</span></span><span class="badge" style="background:var(--red-tint);color:var(--red)">Out</span></div></div>
+          </article>
+          <article class="feature-row reveal">
+            <div>
+              <span class="feature-tag">Report</span>
+              <h3>A daily summary you can read in 10 seconds</h3>
+              <p>Pick any day and see total takings, cash vs MoMo, profit based on your cost prices, your fastest sellers, and a full receipt for every sale.</p>
+              <ul><li>Takings, profit and fastest movers</li><li>Tap any sale to see its receipt</li><li>Look back at any past date</li></ul>
+            </div>
+            <div class="mini"><div class="mini-row"><span>Takings today</span><span class="mini-price">GH&#8373; 642.50</span></div><div class="mini-row"><span>Profit</span><span class="mini-price" style="color:var(--green)">GH&#8373; 118.20</span></div><div class="mini-row"><span>Fastest mover</span><strong>Pure Sachet Water (84)</strong></div></div>
+          </article>
+          <article class="feature-row reveal">
+            <div>
+              <span class="feature-tag">Offline &amp; backup</span>
+              <h3>Offline first, backed up when online</h3>
+              <p>Everything works with no network. Sign in and your shop backs up to the cloud, so you never lose your records, even if you change or lose your phone.</p>
+              <ul><li>Sell and restock with zero data</li><li>Automatic sync when network returns</li><li>Two phones can sell in the same shop</li></ul>
+            </div>
+            <div class="mini"><div class="mini-row"><span>Network</span><span class="badge badge-amber">Offline</span></div><div class="mini-row"><span>Sales saved on phone</span><strong>12</strong></div><div class="mini-row"><span>When back online</span><span class="badge badge-green">Synced</span></div></div>
+          </article>
         </div>
 
-        <div class="feature-showcase">
-          <article class="feature-row">
-            <div>
-              <span class="feature-index">01 &middot; Price lookup</span>
-              <h3>Instant price search</h3>
-              <p>Type two or three letters and immediately see the selling price and how many units are left. Partial product names and everyday misspellings still match, and different sizes (such as small sachets, regular tins, and family packs) stay on separate lines.</p>
-            </div>
-            <div class="vignette" aria-label="Separate product sizes example">
-              <div class="vignette-row">
-                <span>Search query: <strong>“indome”</strong></span>
-                <span>2 matches found</span>
-              </div>
-              <div class="vignette-row">
-                <span>Indomie Chicken &middot; 70g</span>
-                <span class="vignette-price">GH₵ 7.50</span>
-              </div>
-              <div class="vignette-row">
-                <span>Indomie Super Pack &middot; 120g</span>
-                <span class="vignette-price">GH₵ 12.00</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature-row">
-            <div>
-              <span class="feature-index">02 &middot; Stock control</span>
-              <h3>Stock in and stock out</h3>
-              <p>Log new goods when supplies arrive and record items as customers buy them. Remaining quantities update automatically without crossing figures out in an exercise book.</p>
-            </div>
-            <div class="vignette" aria-label="Stock movement example">
-              <div class="vignette-row">
-                <span>Morning count &middot; Milo Tin 400g</span>
-                <strong>14 tins</strong>
-              </div>
-              <div class="vignette-row">
-                <span>New stock delivered</span>
-                <strong>+12 tins</strong>
-              </div>
-              <div class="vignette-row">
-                <span>Sold across counter</span>
-                <strong>&minus;5 tins &rarr; 21 left</strong>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature-row">
-            <div>
-              <span class="feature-index">03 &middot; Restock warnings</span>
-              <h3>Low-stock alerts</h3>
-              <p>Spot items running low early, before an empty shelf costs you regular customers. See what needs restocking ahead of your next market run.</p>
-            </div>
-            <div class="vignette" aria-label="Low stock alert example">
-              <div class="vignette-row">
-                <span><strong>Low stock</strong> &middot; Frytol Cooking Oil 5L</span>
-                <strong>3 left</strong>
-              </div>
-              <div class="vignette-row">
-                <span><strong>Low stock</strong> &middot; Geisha Bath Soap 125g</span>
-                <strong>4 left</strong>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature-row">
-            <div>
-              <span class="feature-index">04 &middot; Offline-first</span>
-              <h3>Works offline</h3>
-              <p>Power goes out and mobile data drops, but shop sales do not stop. Nkabom Sales stores prices and records offline on your Android phone first, then syncs when the connection returns.</p>
-            </div>
-            <div class="vignette" aria-label="Offline guarantee example">
-              <div class="vignette-row">
-                <span>During network outage</span>
-                <strong>Full price lookup &amp; sales active</strong>
-              </div>
-              <div class="vignette-row">
-                <span>When connection returns</span>
-                <strong>Automatic background sync</strong>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature-row">
-            <div>
-              <span class="feature-index">05 &middot; Whole bags &amp; singles</span>
-              <h3>Packs and single units</h3>
-              <p>Open a bag of 30 sachet waters or a strip of sachets and sell them one by one. Nkabom Sales keeps accurate count of every single unit left while treating the full bag as one pack for billing.</p>
-            </div>
-            <div class="vignette" aria-label="Pack and unit example">
-              <div class="vignette-row">
-                <span>1 bag opened &middot; Pure Sachet Water</span>
-                <strong>30 units tracked</strong>
-              </div>
-              <div class="vignette-row">
-                <span>Billing unit charged</span>
-                <span class="vignette-price">10 pesewas / bag</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature-row">
-            <div>
-              <span class="feature-index">06 &middot; End of day</span>
-              <h3>Daily sales summary</h3>
-              <p>Before locking up, check one straightforward view showing what items moved fastest, what sold during the day, and total takings in cedis.</p>
-            </div>
-            <div class="vignette" aria-label="Daily sales summary example">
-              <div class="vignette-row">
-                <span>Fastest item today</span>
-                <strong>Pure Sachet Water (28)</strong>
-              </div>
-              <div class="vignette-row">
-                <span>Total cash sales recorded</span>
-                <span class="vignette-price">GH₵ 642.50</span>
-              </div>
-            </div>
-          </article>
+        <div class="card-grid is-4" style="margin-top:1rem">
+          <article class="card reveal"><span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span><h3>Add to home screen</h3><p>No Play Store download. Opens like an app, uses little space.</p></article>
+          <article class="card reveal"><span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><h3>Day and night mode</h3><p>Bright for sunny counters, dark for late evenings.</p></article>
+          <article class="card reveal"><span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span><h3>Fees paid in-app</h3><p>Clear your sales fees with MTN MoMo, Telecel Cash, AT Money or card.</p></article>
+          <article class="card reveal"><span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h3>Your data is yours</h3><p>Your prices and sales belong to your shop and are never sold.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="section section-surface" id="who-its-for" aria-labelledby="shops-heading">
+    <section class="section" id="shops" aria-labelledby="shops-heading">
       <div class="container">
-        <div class="section-head">
-          <h2 id="shops-heading">Who Nkabom Sales is built for</h2>
-          <p>Made for Android phones carried by owners and counter attendants across Ghana.</p>
+        <div class="section-head reveal">
+          <span class="section-kicker">Who it&rsquo;s for</span>
+          <h2 id="shops-heading">Made for Ghanaian shops of every size</h2>
         </div>
-
-        <div class="audience-grid">
-          <article class="audience-item">
-            <h3>Container shops and kiosks</h3>
-            <p>Even for shops in front of a house that take cash only, keeping clear prices on your phone prevents hesitation and protects small margins.</p>
-          </article>
-          <article class="audience-item">
-            <h3>Provision shops and mini-marts</h3>
-            <p>Separate every tin, bottle, and sachet size cleanly so attendants do not mix up prices across brands.</p>
-          </article>
-          <article class="audience-item">
-            <h3>Small supermarkets</h3>
-            <p>Speed up customer checkouts without installing heavy computers or barcode equipment at the counter.</p>
-          </article>
+        <div class="card-grid is-4">
+          <article class="card reveal"><span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9h18v11H3z"/><path d="M9 20v-6h6v6"/></svg></span><h3>Container shops &amp; kiosks</h3><p>Keep hundreds of prices in your pocket instead of in your head.</p></article>
+          <article class="card reveal"><span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="10" y1="4" x2="10" y2="20"/></svg></span><h3>Provision shops</h3><p>Every tin, bottle and sachet size separate, so prices never get mixed up.</p></article>
+          <article class="card reveal"><span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><h3>Mini-marts</h3><p>Know which items really make you money, and which ones just sit.</p></article>
+          <article class="card reveal"><span class="icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><h3>Small supermarkets</h3><p>Faster checkout with two phones at the counter and no expensive equipment.</p></article>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="how-it-works" aria-labelledby="workflow-heading">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="workflow-heading">Three steps every day</h2>
-          <p>Easy enough for a new shop attendant to learn in one afternoon.</p>
-        </div>
-
-        <ol class="steps-grid">
-          <li class="step-item">
-            <span class="step-number">01</span>
-            <h3>Add your items</h3>
-            <p>Enter products once with their size, selling price, and starting stock count.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-number">02</span>
-            <h3>Record each sale</h3>
-            <p>Search by a few letters to confirm the price and record the sale, online or offline.</p>
-          </li>
-          <li class="step-item">
-            <span class="step-number">03</span>
-            <h3>Check your day</h3>
-            <p>See what sold fastest, total daily earnings, and low-stock alerts at close.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
     <section class="cta-band">
-      <div class="container cta-inner">
-        <div class="cta-copy">
-          <h2>See how little Nkabom Sales costs per month</h2>
-          <p>Slide your daily sales estimate or reach out for early access testing in Kumasi.</p>
-        </div>
-        <div class="cta-actions">
-          <a href="pricing.html" class="btn btn-accent">See pricing calculator</a>
-          <a href="contact.html" class="btn btn-outline-light">Get early access</a>
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <h2>Want this in your shop?</h2>
+            <p>Early shop testing is starting in Kumasi. Join the waitlist and we&rsquo;ll reach out.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="waitlist.html" class="btn btn-white btn-lg">Join the waitlist</a>
+            <a href="pricing.html" class="btn btn-ghost-light btn-lg">See pricing</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="index.html" class="brand-lockup brand-lockup--footer" aria-label="Back to Nkabom Sales home">
-          <img src="assets/logo-turquoise.png" alt="Nkabom" class="brand-mark-img" width="34" height="39" onerror="this.parentElement.classList.add('is-fallback');">
-          <span class="brand-mark-fallback" aria-hidden="true">Nkabom</span>
-          <span class="brand-product">Sales</span>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand brand--light" aria-label="Nkabom Sales home">
+          <img src="assets/nkabom-mark-white.svg" alt="" class="brand-mark" width="34" height="34">
+          <span class="brand-word">Nkabom <span>Sales</span></span>
         </a>
-        <p class="footer-origin">A product of Nkabom. Made in Kumasi, Ghana.</p>
+          <p>Offline-first stock and sales tracking for container shops, provision stores and mini-marts in Ghana. A product of Nkabom, made in Kumasi.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="features.html">Features</a></li>
+              <li><a href="pricing.html">Pricing</a></li>
+              <li><a href="https://nkabom-sales.vercel.app" data-link="app" target="_blank" rel="noopener noreferrer">Open the app</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Help</h4>
+            <ul>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="faq.html#nkabom-family">Nkabom apps</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Get in touch</h4>
+            <ul>
+              <li><a href="waitlist.html">Join the waitlist</a></li>
+              <li><a href="https://wa.me/233248745662" data-link="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp Joel</a></li>
+              <li><a href="mailto:hello@nkabomsales.example" data-link="email">Email</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
-
-      <div class="footer-meta">
-        <nav class="footer-links" aria-label="Footer navigation">
-          <a href="index.html">Home</a>
-          <a href="features.html">Features</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="faq.html">FAQ</a>
-          <a href="contact.html">Early access</a>
-        </nav>
-        <p class="footer-copyright">&copy; <span id="footer-year">2026</span> Nkabom. All rights reserved.</p>
+      <div class="footer-bottom">
+        <p>&copy; <span id="footer-year">2026</span> Nkabom. All rights reserved.</p>
+        <p>Made in Kumasi, Ghana</p>
       </div>
     </div>
   </footer>
